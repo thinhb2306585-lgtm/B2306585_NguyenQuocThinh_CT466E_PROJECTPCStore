@@ -2,6 +2,7 @@
 .env
 .env.local
 mkcert/
+*.bat
 
 # Runtime logs & rate-limit cache
 storage/logs/*
