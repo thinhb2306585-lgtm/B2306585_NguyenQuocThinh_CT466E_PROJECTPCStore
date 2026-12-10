@@ -60,6 +60,13 @@ class AuthController extends BaseController
                 set_flash('warning', 'Tính năng Đăng nhập bằng Google chưa được cấu hình (cần điền GOOGLE_CLIENT_ID và GOOGLE_CLIENT_SECRET trong tệp .env).');
                 $this->redirect('/?page=auth');
             }
+            // Google OAuth chỉ chấp nhận https://localhost (không chấp nhận subdomain *.localhost)
+            // Nếu đang truy cập từ pcstore.localhost, tự chuyển sang https://localhost trước khi tạo OAuth state để đồng bộ cookie phiên
+            $redirectHost = strtolower((string) (parse_url($google->getRedirectUri(), PHP_URL_HOST) ?? ''));
+            $currentHost = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+            if ($redirectHost === 'localhost' && $currentHost !== '' && $currentHost !== 'localhost') {
+                $this->redirect('https://localhost/?page=auth&action=google_login');
+            }
             $state = bin2hex(random_bytes(32));
             $_SESSION['google_oauth_state'] = $state;
             $this->redirect($google->getAuthorizationUrl($state));

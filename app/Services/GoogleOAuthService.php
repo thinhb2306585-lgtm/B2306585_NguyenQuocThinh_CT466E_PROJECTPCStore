@@ -23,17 +23,10 @@ class GoogleOAuthService
     public function getRedirectUri(): string
     {
         $configured = defined('GOOGLE_REDIRECT_URI') ? trim((string) GOOGLE_REDIRECT_URI) : '';
-        $dynamic    = rtrim((string) BASE_URL, '/') . '/?page=auth&action=google_callback';
-        if ($configured === '') {
-            return $dynamic;
+        if ($configured !== '') {
+            return $configured;
         }
-        $cfgHost = strtolower((string) (parse_url($configured, PHP_URL_HOST) ?? ''));
-        $curHost = strtolower((string) (parse_url((string) BASE_URL, PHP_URL_HOST) ?? ''));
-        // Nếu cùng môi trường localhost, tự khớp đúng host hiện tại (localhost hoặc pcstore.localhost) để giữ cookie session state
-        if (in_array($cfgHost, ['localhost', 'pcstore.localhost'], true) && in_array($curHost, ['localhost', 'pcstore.localhost'], true)) {
-            return $dynamic;
-        }
-        return $configured;
+        return 'https://localhost/?page=auth&action=google_callback';
     }
 
     public function getAuthorizationUrl(string $state): string
