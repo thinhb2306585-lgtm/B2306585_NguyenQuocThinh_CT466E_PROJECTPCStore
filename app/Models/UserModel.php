@@ -64,6 +64,52 @@ class UserModel
         return $stmt->fetch() ?: null;
     }
 
+    public function findOrCreateGoogleUser(string $email, string $fullName): array
+    {
+        $email = strtolower(trim($email));
+        $fullName = trim($fullName);
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new Exception('Email từ Google không hợp lệ.');
+        }
+        if ($fullName === '') {
+            $fullName = explode('@', $email)[0];
+        }
+
+        $stmt = $this->db->prepare(
+            'SELECT id, full_name, email, phone, role, is_active FROM users WHERE LOWER(email) = LOWER(:email) LIMIT 1'
+        );
+        $stmt->execute([':email' => $email]);
+        $existing = $stmt->fetch();
+
+        if ($existing) {
+            if (empty($existing['is_active'])) {
+                throw new Exception('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.');
+            }
+            unset($existing['is_active']);
+            return $existing;
+        }
+
+        $randomPasswordHash = password_hash(bin2hex(random_bytes(24)), PASSWORD_BCRYPT);
+        $ins = $this->db->prepare(
+            'INSERT INTO users (full_name, email, password_hash, phone, role)
+             VALUES (:name, :email, :hash, :phone, :role)
+             RETURNING id, full_name, email, phone, role'
+        );
+        $ins->execute([
+            ':name'  => mb_substr($fullName, 0, 120),
+            ':email' => $email,
+            ':hash'  => $randomPasswordHash,
+            ':phone' => '',
+            ':role'  => 'customer',
+        ]);
+
+        $created = $ins->fetch();
+        if (!$created) {
+            throw new Exception('Không thể tạo tài khoản từ Google lúc này.');
+        }
+        return $created;
+    }
+
     public function getAddressesByUser(int $userId): array
     {
         $stmt = $this->db->prepare(

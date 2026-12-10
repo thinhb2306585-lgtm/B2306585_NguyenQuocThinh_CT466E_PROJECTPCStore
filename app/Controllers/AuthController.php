@@ -7,6 +7,7 @@ use App\Models\OrderModel;
 use App\Models\ProductModel;
 use App\Models\UserModel;
 use App\Models\WarrantyModel;
+use App\Services\GoogleOAuthService;
 use Exception;
 
 class AuthController extends BaseController
@@ -45,11 +46,70 @@ class AuthController extends BaseController
                 $_SESSION['recent_order_codes'],
                 $_SESSION['last_share_code'],
                 $_SESSION['recently_viewed'],
-                $_SESSION['intended_url']
+                $_SESSION['intended_url'],
+                $_SESSION['google_oauth_state']
             );
             session_regenerate_id(true);
             set_flash('info', 'Đã đăng xuất khỏi hệ thống.');
             $this->redirect('/?page=home');
+        }
+
+        if ($action === 'google_login') {
+            $google = new GoogleOAuthService();
+            if (!$google->isConfigured()) {
+                set_flash('warning', 'Tính năng Đăng nhập bằng Google chưa được cấu hình (cần điền GOOGLE_CLIENT_ID và GOOGLE_CLIENT_SECRET trong tệp .env).');
+                $this->redirect('/?page=auth');
+            }
+            $state = bin2hex(random_bytes(32));
+            $_SESSION['google_oauth_state'] = $state;
+            $this->redirect($google->getAuthorizationUrl($state));
+        }
+
+        if ($action === 'google_callback') {
+            $google = new GoogleOAuthService();
+            if (!$google->isConfigured()) {
+                set_flash('warning', 'Tính năng Đăng nhập bằng Google chưa được cấu hình.');
+                $this->redirect('/?page=auth');
+            }
+
+            if (!empty($_GET['error'])) {
+                unset($_SESSION['google_oauth_state']);
+                set_flash('info', 'Bạn đã hủy đăng nhập bằng tài khoản Google.');
+                $this->redirect('/?page=auth');
+            }
+
+            $returnedState = (string) ($_GET['state'] ?? '');
+            $expectedState = (string) ($_SESSION['google_oauth_state'] ?? '');
+            unset($_SESSION['google_oauth_state']);
+
+            if ($returnedState === '' || $expectedState === '' || !hash_equals($expectedState, $returnedState)) {
+                set_flash('danger', 'Phiên xác thực Google (OAuth state) không hợp lệ hoặc đã hết hạn. Vui lòng thử lại.');
+                $this->redirect('/?page=auth');
+            }
+
+            $code = trim((string) ($_GET['code'] ?? ''));
+            if ($code === '') {
+                set_flash('danger', 'Không nhận được mã xác thực từ Google.');
+                $this->redirect('/?page=auth');
+            }
+
+            try {
+                $profile = $google->fetchUserFromCode($code);
+                $user = $this->userModel->findOrCreateGoogleUser($profile['email'], $profile['full_name']);
+                $intended = (string) ($_SESSION['intended_url'] ?? '');
+                unset($_SESSION['intended_url']);
+                session_regenerate_id(true);
+                $_SESSION['user'] = $user;
+                set_flash('success', 'Đăng nhập bằng Google thành công! Xin chào ' . $user['full_name'] . '.');
+                if ($intended !== '' && str_starts_with($intended, '/?') && !str_contains($intended, 'page=auth') && !preg_match('/[\r\n]/', $intended)) {
+                    $this->redirect($intended);
+                }
+                $this->redirect(is_admin() ? '/?page=admin' : '/?page=home');
+            } catch (Exception $e) {
+                log_error('Google OAuth callback error', ['message' => $e->getMessage()]);
+                set_flash('danger', $e->getMessage());
+                $this->redirect('/?page=auth');
+            }
         }
 
         if ($action === 'login') {
