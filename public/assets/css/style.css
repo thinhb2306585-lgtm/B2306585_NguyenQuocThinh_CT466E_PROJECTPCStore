@@ -1,0 +1,398 @@
+/* ============================================================================
+   PCSTORE.VN — SILICON COBALT TECH DESIGN SYSTEM (LIGHT & DARK MODE)
+   Primary Brand : Tech Cobalt (#2563EB / Dark #3B82F6 & #60A5FA)
+   Promo Accent  : Crimson Rose (#E11D48 / Dark #FB7185)
+   Semantic OK   : Emerald (#059669 / Dark #34D399) — Compatible / In-Stock
+   ============================================================================ */
+
+::selection {
+    background-color: #dbeafe;
+    color: #1e3a8a;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Flagship Hardware Banner — Midnight Silicon Navy + Subtle Cobalt/Cyan Glow + Blueprint Lines */
+.hero-tech-banner {
+    background-color: #0b1224;
+    background-image:
+        radial-gradient(circle at 12% 16%, rgba(59, 130, 246, 0.28) 0%, transparent 46%),
+        radial-gradient(circle at 88% 84%, rgba(14, 165, 233, 0.18) 0%, transparent 44%),
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(135deg, #090f1f 0%, #111c36 55%, #172554 100%);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+}
+
+/* Light Mode Canvas: Clean Cool Ice-Slate with delicate ambient wash (no noisy dots) */
+body {
+    background-color: #eef2f7 !important;
+    background-image:
+        radial-gradient(ellipse 70% 42% at 8% -4%, rgba(37, 99, 235, 0.085) 0%, transparent 62%),
+        radial-gradient(ellipse 60% 42% at 94% 6%, rgba(14, 165, 233, 0.075) 0%, transparent 62%),
+        linear-gradient(180deg, #eef2f7 0%, #f1f5f9 55%, #eaf0f6 100%);
+    background-attachment: fixed;
+    color: #0f172a;
+}
+
+/* Subtle Card Micro-Elevation */
+.pc-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.pc-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.14);
+}
+
+/* Custom Range Slider (Budget Selector) */
+input[type="range"].pc-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 7px;
+    border-radius: 9999px;
+    background: #dbeafe;
+    outline: none;
+}
+input[type="range"].pc-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 19px;
+    height: 19px;
+    border-radius: 9999px;
+    background: #2563eb;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+input[type="range"].pc-range::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    background: #1d4ed8;
+}
+input[type="range"].pc-range::-moz-range-thumb {
+    width: 19px;
+    height: 19px;
+    border-radius: 9999px;
+    background: #2563eb;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+    cursor: pointer;
+}
+
+/* ============================================================================
+   DARK THEME — MIDNIGHT SILICON SLATE (#0A0F1C) + ELECTRIC COBALT (#3B82F6 / #60A5FA)
+   ============================================================================ */
+html.dark {
+    color-scheme: dark;
+}
+
+html.dark ::selection {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+html.dark body,
+html.dark .bg-canvas {
+    background-color: #0a0f1c !important;
+    background-image:
+        radial-gradient(ellipse 68% 45% at 10% 0%, rgba(37, 99, 235, 0.17) 0%, transparent 64%),
+        radial-gradient(ellipse 58% 44% at 92% 10%, rgba(14, 165, 233, 0.12) 0%, transparent 64%),
+        linear-gradient(180deg, #0a0f1c 0%, #0d1424 100%);
+    background-attachment: fixed;
+    color: #f1f5f9 !important;
+}
+
+html.dark .pc-card:hover {
+    box-shadow: 0 14px 30px -10px rgba(2, 6, 23, 0.72), 0 0 0 1px rgba(59, 130, 246, 0.35);
+}
+
+html.dark input[type="range"].pc-range {
+    background: #1e293b;
+}
+html.dark input[type="range"].pc-range::-webkit-slider-thumb {
+    background: #3b82f6;
+    border-color: #0f172a;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* Header & Navigation */
+html.dark header {
+    background-color: rgba(11, 17, 32, 0.92) !important;
+    border-color: #1e293b !important;
+}
+
+/* Primary Elevated Surfaces (Cards, Panels, Modals) */
+html.dark .bg-white,
+html.dark .bg-\[\#FCFDF9\] {
+    background-color: #111827 !important;
+}
+
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/80 {
+    background-color: rgba(17, 24, 39, 0.96) !important;
+}
+
+/* Keep crisp white background for VietQR codes & VNPay logo */
+html.dark .keep-light {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+/* Recessed Surfaces (Image wells, section headers, table heads, segmented tracks) */
+html.dark .bg-brand-soft,
+html.dark .bg-gray-50,
+html.dark .bg-gray-50\/70,
+html.dark .bg-slate-50,
+html.dark .bg-\[\#F7F8F5\],
+html.dark .bg-\[\#F7F8F5\]\/60 {
+    background-color: #172033 !important;
+}
+
+html.dark .bg-gray-100,
+html.dark .bg-gray-200 {
+    background-color: #1e293b !important;
+}
+
+/* Soft Cobalt Highlight Surfaces */
+html.dark .bg-brand-light,
+html.dark .bg-brand-light\/70,
+html.dark .bg-brand-light\/35 {
+    background-color: rgba(59, 130, 246, 0.16) !important;
+}
+
+html.dark .bg-gray-900,
+html.dark .bg-brand-deep {
+    background-color: #1e293b !important;
+}
+html.dark .hover\:bg-gray-800:hover {
+    background-color: #334155 !important;
+}
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-100:hover,
+html.dark .hover\:bg-gray-200:hover,
+html.dark .hover\:bg-brand-soft:hover,
+html.dark .hover\:bg-slate-50:hover {
+    background-color: #1e2a40 !important;
+}
+html.dark .hover\:bg-brand-light:hover {
+    background-color: rgba(59, 130, 246, 0.28) !important;
+}
+html.dark .hover\:bg-brand:hover {
+    background-color: #2563eb !important;
+}
+html.dark .hover\:bg-brand-dark:hover {
+    background-color: #1d4ed8 !important;
+}
+html.dark .hover\:bg-brand-deep:hover {
+    background-color: #334155 !important;
+}
+html.dark .hover\:bg-white:hover {
+    background-color: #1e293b !important;
+}
+html.dark .hover\:text-white:hover,
+html.dark .group:hover .group-hover\:text-white {
+    color: #ffffff !important;
+}
+html.dark .group:hover .group-hover\:bg-brand {
+    background-color: #2563eb !important;
+}
+
+/* Footer */
+html.dark footer {
+    background-color: #070b14 !important;
+    border-top-color: #2563eb !important;
+}
+
+/* Crisp Neutral Borders & Table Dividers */
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-200\/80,
+html.dark .border-gray-200\/90,
+html.dark .border-gray-300,
+html.dark .border-brand-border,
+html.dark .border-brand-border\/80,
+html.dark .border-brand-border\/70,
+html.dark .border-brand-border\/60,
+html.dark .border-brand-border\/50 {
+    border-color: #223047 !important;
+}
+
+html.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #1f2b3f !important;
+}
+
+/* High-Contrast Typography in Dark Mode */
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-brand-deep {
+    color: #f8fafc !important;
+}
+
+html.dark .text-gray-700,
+html.dark .text-gray-600 {
+    color: #cbd5e1 !important;
+}
+
+html.dark .text-gray-500,
+html.dark .text-gray-400 {
+    color: #94a3b8 !important;
+}
+
+html.dark .text-brand {
+    color: #60a5fa !important;
+}
+
+html.dark .text-accent {
+    color: #fb7185 !important;
+}
+
+html.dark .hover\:text-brand:hover,
+html.dark .hover\:text-brand-deep:hover,
+html.dark .hover\:text-gray-900:hover,
+html.dark .hover\:text-gray-800:hover {
+    color: #93c5fd !important;
+}
+
+html.dark .group:hover .group-hover\:text-brand,
+html.dark .group:hover .group-hover\:text-brand-deep {
+    color: #93c5fd !important;
+}
+
+/* Semantic Status Alerts & Badges in Dark Mode */
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.14) !important;
+}
+html.dark .border-emerald-200 {
+    border-color: rgba(16, 185, 129, 0.35) !important;
+}
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900 {
+    color: #6ee7b7 !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-100 {
+    background-color: rgba(245, 158, 11, 0.14) !important;
+}
+html.dark .border-amber-200 {
+    border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html.dark .text-amber-600,
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+    color: #fcd34d !important;
+}
+
+html.dark .bg-red-50,
+html.dark .bg-red-100,
+html.dark .bg-rose-50,
+html.dark .bg-rose-100 {
+    background-color: rgba(244, 63, 94, 0.16) !important;
+}
+html.dark .border-red-200,
+html.dark .border-rose-200 {
+    border-color: rgba(244, 63, 94, 0.36) !important;
+}
+html.dark .text-red-600,
+html.dark .text-red-700,
+html.dark .text-red-800,
+html.dark .text-rose-600,
+html.dark .text-rose-700 {
+    color: #fda4af !important;
+}
+html.dark .hover\:bg-red-100:hover,
+html.dark .hover\:bg-red-50:hover {
+    background-color: rgba(239, 68, 68, 0.25) !important;
+}
+
+html.dark .bg-blue-50,
+html.dark .bg-blue-100,
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-100,
+html.dark .bg-sky-50 {
+    background-color: rgba(59, 130, 246, 0.16) !important;
+}
+html.dark .border-blue-200,
+html.dark .border-indigo-200 {
+    border-color: rgba(59, 130, 246, 0.36) !important;
+}
+html.dark .text-blue-700,
+html.dark .text-blue-800,
+html.dark .text-blue-900,
+html.dark .text-indigo-700 {
+    color: #93c5fd !important;
+}
+
+/* Crisp Form Controls in Dark Mode */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html.dark select,
+html.dark textarea {
+    background-color: #0d1424 !important;
+    border-color: #28364f !important;
+    color: #f8fafc !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #7c8ea8 !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+    background-color: #111b30 !important;
+    border-color: #3b82f6 !important;
+}
+
+html.dark code {
+    color: #93c5fd;
+}
+
+/* Bản in hóa đơn A4 & báo giá PC luôn nền trắng chữ đen sắc nét */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    html.dark,
+    html.dark body,
+    body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+    }
+    html.dark .bg-white,
+    html.dark .bg-brand-soft,
+    html.dark .bg-gray-50,
+    html.dark .bg-slate-50,
+    html.dark .bg-\[\#F7F8F5\] {
+        background: #ffffff !important;
+    }
+    html.dark .text-gray-900,
+    html.dark .text-gray-800,
+    html.dark .text-gray-700,
+    html.dark .text-gray-600,
+    html.dark .text-brand-deep {
+        color: #0f172a !important;
+    }
+    html.dark .text-brand {
+        color: #1d4ed8 !important;
+    }
+    html.dark .border-gray-200,
+    html.dark .border-gray-300,
+    html.dark .border-brand-border {
+        border-color: #cbd5e1 !important;
+    }
+}

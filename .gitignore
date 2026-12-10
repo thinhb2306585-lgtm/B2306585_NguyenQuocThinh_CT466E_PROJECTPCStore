@@ -1,0 +1,29 @@
+# Environment & local secrets
+.env
+.env.local
+
+# Runtime logs & rate-limit cache
+storage/logs/*
+!storage/logs/.gitkeep
+storage/ratelimit/*
+!storage/ratelimit/.gitkeep
+
+# Temporary Office lock files & local report/presentation exports
+~$*
+*.tmp
+Bao_Cao_Nien_Luan_PCStore.docx
+Slide_Bao_Cao_Nien_Luan_PCStore.pptx
+*.mdj
+Hinh *.png
+
+# Raw / duplicate working asset folders (active images live in public/uploads/products/)
+image/
+report_images/
+stitch_smart_pc_builder_e_commerce/
+tests/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
