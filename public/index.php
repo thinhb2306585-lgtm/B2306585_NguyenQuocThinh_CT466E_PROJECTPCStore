@@ -12,12 +12,17 @@ header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || ((int) ($_SERVER['SERVER_PORT'] ?? 80) === 443)
     || (strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
+session_cache_limiter('');
 session_set_cookie_params([
     'httponly' => true,
     'secure'   => $isHttps,
     'samesite' => 'Lax',
 ]);
 session_start();
+
+// Mặc định tắt cache cho tài nguyên động nhạy cảm (API, giỏ hàng, đơn hàng, quản trị)
+header('Cache-Control: private, no-store, no-cache, must-revalidate');
+header('Vary: Cookie, Accept-Encoding');
 
 require_once __DIR__ . '/../app/Config/config.php';
 require_once __DIR__ . '/../app/Core/Helpers.php';

@@ -6,10 +6,69 @@ abstract class BaseController
 {
     protected function render(string $view, array $data = []): void
     {
+        $hasFlash = !empty($_SESSION['flash']);
+        $isCacheableView = (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET')
+            && !$hasFlash
+            && in_array($view, ['home', 'catalog', 'product_detail'], true);
+
+        ob_start();
         extract($data, EXTR_SKIP);
         require __DIR__ . '/../Views/layouts/header.php';
         require __DIR__ . '/../Views/' . $view . '.php';
         require __DIR__ . '/../Views/layouts/footer.php';
+        $html = (string) ob_get_clean();
+
+        if ($isCacheableView) {
+            $etag = 'W/"' . substr(hash('sha256', $html), 0, 16) . '"';
+            $lastModTs = $this->resolveLastModifiedTimestamp($view, $data);
+            $lastModified = gmdate('D, d M Y H:i:s', $lastModTs) . ' GMT';
+
+            header('Cache-Control: private, max-age=60, must-revalidate');
+            header('ETag: ' . $etag);
+            header('Last-Modified: ' . $lastModified);
+            header('Vary: Cookie, Accept-Encoding');
+
+            $ifNoneMatch = trim((string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''));
+            if ($ifNoneMatch !== '') {
+                $clientTags = array_map('trim', explode(',', $ifNoneMatch));
+                foreach ($clientTags as $clientTag) {
+                    if ($clientTag === '*' || $clientTag === $etag || ltrim($clientTag, 'W/') === ltrim($etag, 'W/')) {
+                        http_response_code(304);
+                        return;
+                    }
+                }
+            }
+        } else {
+            header('Cache-Control: private, no-store, no-cache, must-revalidate');
+            header('Vary: Cookie, Accept-Encoding');
+        }
+
+        echo $html;
+    }
+
+    private function resolveLastModifiedTimestamp(string $view, array $data): int
+    {
+        $maxTs = (int) (@filemtime(__DIR__ . '/../Views/' . $view . '.php') ?: time());
+        $candidates = [];
+        if (!empty($data['product']['updated_at'])) {
+            $candidates[] = (string) $data['product']['updated_at'];
+        }
+        foreach (['products', 'featuredProducts'] as $listKey) {
+            if (!empty($data[$listKey]) && is_array($data[$listKey])) {
+                foreach ($data[$listKey] as $row) {
+                    if (!empty($row['updated_at'])) {
+                        $candidates[] = (string) $row['updated_at'];
+                    }
+                }
+            }
+        }
+        foreach ($candidates as $dt) {
+            $ts = strtotime($dt);
+            if ($ts !== false && $ts > $maxTs) {
+                $maxTs = $ts;
+            }
+        }
+        return $maxTs;
     }
 
     protected function sanitizeLocalUrl(string $url, string $fallback = '/?page=home'): string
