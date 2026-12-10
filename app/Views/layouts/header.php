@@ -167,7 +167,7 @@ $navCatId = (int) ($_GET['category_id'] ?? 0);
                         </span>
                         <span class="hidden 2xl:inline max-w-[110px] truncate"><?= e($navUser['full_name']) ?></span>
                     </a>
-                    <form action="/?page=auth&action=logout" method="POST" class="inline">
+                    <form action="/?page=auth&action=logout" method="POST" class="inline" onsubmit="try{sessionStorage.removeItem('pcstore_chat_history_v1')}catch(e){}">
                         <?= csrf_field() ?>
                         <button type="submit" title="Đăng xuất" class="p-1.5 rounded-lg text-gray-500 hover:text-brand-deep hover:bg-brand-soft flex items-center transition-colors">
                             <span class="material-symbols-outlined text-[18px]">logout</span>

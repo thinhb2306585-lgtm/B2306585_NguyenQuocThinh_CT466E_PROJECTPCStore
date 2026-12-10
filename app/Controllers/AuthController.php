@@ -39,6 +39,9 @@ class AuthController extends BaseController
                 $_SESSION['user'],
                 $_SESSION['cart'],
                 $_SESSION['coupon_code'],
+                $_SESSION['pc_build'],
+                $_SESSION['pc_build_meta'],
+                $_SESSION['compare_ids'],
                 $_SESSION['recent_order_codes'],
                 $_SESSION['last_share_code'],
                 $_SESSION['recently_viewed'],
@@ -138,7 +141,7 @@ class AuthController extends BaseController
         $uid = (int) current_user()['id'];
         $freshUser = $this->userModel->findActiveById($uid);
         if (!$freshUser) {
-            unset($_SESSION['user'], $_SESSION['cart'], $_SESSION['coupon_code']);
+            unset($_SESSION['user'], $_SESSION['cart'], $_SESSION['coupon_code'], $_SESSION['pc_build'], $_SESSION['pc_build_meta'], $_SESSION['compare_ids']);
             set_flash('danger', 'Tài khoản của bạn đã bị khóa hoặc không còn tồn tại.');
             $this->redirect('/?page=auth');
         }
