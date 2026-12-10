@@ -20,7 +20,7 @@ start "" "D:\Servers\nginx\nginx.exe"
 cd /d "D:\NLPROJECT"
 
 echo.
-echo [HOAN TAT] Server da chay tai: http://localhost
+echo [HOAN TAT] Server da chay (HTTP/2 + HTTPS) tai: https://pcstore.localhost
 echo Nhan phim bat ky de mo trinh duyet...
 pause >nul
-start http://localhost
+start https://pcstore.localhost

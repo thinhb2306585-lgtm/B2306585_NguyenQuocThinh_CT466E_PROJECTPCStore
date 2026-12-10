@@ -1,6 +1,7 @@
 # Environment & local secrets
 .env
 .env.local
+mkcert/
 
 # Runtime logs & rate-limit cache
 storage/logs/*
