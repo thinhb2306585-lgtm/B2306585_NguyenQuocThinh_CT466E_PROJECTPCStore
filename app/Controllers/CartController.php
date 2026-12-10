@@ -26,7 +26,7 @@ class CartController extends BaseController
         $uid = (int) current_user()['id'];
         $freshUser = $this->userModel->findActiveById($uid);
         if (!$freshUser) {
-            unset($_SESSION['user'], $_SESSION['cart'], $_SESSION['coupon_code']);
+            $this->clearUserSession();
             set_flash('danger', 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.');
             $this->redirect('/?page=auth');
         }

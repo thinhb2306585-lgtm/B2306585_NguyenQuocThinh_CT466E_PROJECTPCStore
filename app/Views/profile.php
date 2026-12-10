@@ -19,7 +19,7 @@ $addrTotal = count($addresses ?? []);
             <div>
                 <h1 class="text-lg font-extrabold text-white"><?= e($user['full_name']) ?></h1>
                 <div class="text-xs text-slate-300">
-                    <?= e($user['email']) ?> • SĐT: <?= e($user['phone'] ?? 'Chưa cập nhật') ?> • Vai trò: <strong class="uppercase text-white"><?= e($user['role']) ?></strong>
+                    <?= e($user['email']) ?> • SĐT: <?= e(!empty($user['phone']) ? $user['phone'] : 'Chưa cập nhật') ?> • Vai trò: <strong class="uppercase text-white"><?= e($user['role']) ?></strong>
                 </div>
             </div>
         </div>
@@ -360,6 +360,7 @@ $addrTotal = count($addresses ?? []);
                         <button type="submit" class="w-full py-2 bg-brand hover:bg-brand-dark text-white rounded-lg text-xs font-bold transition-colors">
                             Cập nhật mật khẩu
                         </button>
+                        <p class="text-[11px] text-gray-500">Lưu ý: Tài khoản đăng nhập qua Google sử dụng xác thực trực tiếp từ Google nên không cần đổi mật khẩu cục bộ.</p>
                     </form>
                 </div>
             </div>

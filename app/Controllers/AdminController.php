@@ -46,7 +46,7 @@ class AdminController extends BaseController
         // Xác thực lại trạng thái hoạt động & vai trò mới nhất từ CSDL (chặn phiên cũ nếu tài khoản vừa bị khóa/hạ quyền)
         $freshUser = $this->userModel->findActiveById($currentAdminId);
         if (!$freshUser || !in_array($freshUser['role'], ['admin', 'staff'], true)) {
-            unset($_SESSION['user']);
+            $this->clearUserSession();
             set_flash('danger', 'Phiên quản trị không còn hiệu lực (tài khoản đã bị khóa hoặc thay đổi phân quyền).');
             $this->redirect('/?page=auth');
         }

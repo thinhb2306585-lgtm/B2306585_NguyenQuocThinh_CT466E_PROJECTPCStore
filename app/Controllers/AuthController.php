@@ -36,20 +36,7 @@ class AuthController extends BaseController
     {
         if ($action === 'logout') {
             $this->requirePostWithCsrf('/?page=home');
-            unset(
-                $_SESSION['user'],
-                $_SESSION['cart'],
-                $_SESSION['coupon_code'],
-                $_SESSION['pc_build'],
-                $_SESSION['pc_build_meta'],
-                $_SESSION['compare_ids'],
-                $_SESSION['recent_order_codes'],
-                $_SESSION['last_share_code'],
-                $_SESSION['recently_viewed'],
-                $_SESSION['intended_url'],
-                $_SESSION['google_oauth_state']
-            );
-            session_regenerate_id(true);
+            $this->clearUserSession();
             set_flash('info', 'Đã đăng xuất khỏi hệ thống.');
             $this->redirect('/?page=home');
         }
@@ -63,7 +50,7 @@ class AuthController extends BaseController
             // Google OAuth chỉ chấp nhận https://localhost (không chấp nhận subdomain *.localhost)
             // Nếu đang truy cập từ pcstore.localhost, tự chuyển sang https://localhost trước khi tạo OAuth state để đồng bộ cookie phiên
             $redirectHost = strtolower((string) (parse_url($google->getRedirectUri(), PHP_URL_HOST) ?? ''));
-            $currentHost = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+            $currentHost = explode(':', strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')))[0];
             if ($redirectHost === 'localhost' && $currentHost !== '' && $currentHost !== 'localhost') {
                 $this->redirect('https://localhost/?page=auth&action=google_login');
             }
@@ -208,7 +195,7 @@ class AuthController extends BaseController
         $uid = (int) current_user()['id'];
         $freshUser = $this->userModel->findActiveById($uid);
         if (!$freshUser) {
-            unset($_SESSION['user'], $_SESSION['cart'], $_SESSION['coupon_code'], $_SESSION['pc_build'], $_SESSION['pc_build_meta'], $_SESSION['compare_ids']);
+            $this->clearUserSession();
             set_flash('danger', 'Tài khoản của bạn đã bị khóa hoặc không còn tồn tại.');
             $this->redirect('/?page=auth');
         }

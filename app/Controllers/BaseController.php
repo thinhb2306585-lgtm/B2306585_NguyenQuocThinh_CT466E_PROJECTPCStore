@@ -23,7 +23,7 @@ abstract class BaseController
             $lastModTs = $this->resolveLastModifiedTimestamp($view, $data);
             $lastModified = gmdate('D, d M Y H:i:s', $lastModTs) . ' GMT';
 
-            header('Cache-Control: private, max-age=60, must-revalidate');
+            header('Cache-Control: private, no-cache, must-revalidate');
             header('ETag: ' . $etag);
             header('Last-Modified: ' . $lastModified);
             header('Vary: Cookie, Accept-Encoding');
@@ -84,6 +84,27 @@ abstract class BaseController
     {
         header('Location: ' . $url);
         exit;
+    }
+
+    /**
+     * Xóa sạch toàn bộ dữ liệu phiên làm việc của tài khoản hiện tại (dùng khi đăng xuất hoặc bị khóa tài khoản).
+     */
+    protected function clearUserSession(): void
+    {
+        unset(
+            $_SESSION['user'],
+            $_SESSION['cart'],
+            $_SESSION['coupon_code'],
+            $_SESSION['pc_build'],
+            $_SESSION['pc_build_meta'],
+            $_SESSION['compare_ids'],
+            $_SESSION['recent_order_codes'],
+            $_SESSION['last_share_code'],
+            $_SESSION['recently_viewed'],
+            $_SESSION['intended_url'],
+            $_SESSION['google_oauth_state']
+        );
+        session_regenerate_id(true);
     }
 
     protected function requirePostWithCsrf(string $fallbackUrl = '/?page=home'): void

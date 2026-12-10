@@ -26,7 +26,7 @@ class PaymentController extends BaseController
         $uid = (int) current_user()['id'];
         $freshUser = $this->userModel->findActiveById($uid);
         if (!$freshUser) {
-            unset($_SESSION['user'], $_SESSION['cart'], $_SESSION['coupon_code']);
+            $this->clearUserSession();
             set_flash('danger', 'Tài khoản của bạn đã bị khóa.');
             $this->redirect('/?page=auth');
         }

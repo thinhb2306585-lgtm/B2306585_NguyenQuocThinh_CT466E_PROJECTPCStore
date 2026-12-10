@@ -22,7 +22,7 @@ class ProductController extends BaseController
         if ($this->userModel) {
             $fresh = $this->userModel->findActiveById($uid);
             if (!$fresh) {
-                unset($_SESSION['user'], $_SESSION['cart'], $_SESSION['coupon_code']);
+                $this->clearUserSession();
                 set_flash('danger', 'Tài khoản của bạn đã bị khóa.');
                 $this->redirect('/?page=auth');
             }
