@@ -1,6 +1,6 @@
-# PCStore.vn — Website TMĐT Linh kiện Máy tính & Smart PC Builder
+# PCStore.vn — Website TMĐT Linh kiện máy tính tích hợp Bộ cấu hình PC tự động
 
-Đồ án Niên luận xây dựng hệ thống website thương mại điện tử kinh doanh linh kiện máy tính tích hợp công cụ xây dựng cấu hình PC kiểm tra tương thích phần cứng tự động (**Smart PC Builder**).
+Đồ án Niên luận xây dựng **Website TMĐT Linh kiện máy tính tích hợp Bộ cấu hình PC tự động** (PCStore.vn), kết hợp kiểm tra tương thích phần cứng theo thời gian thực (**Smart PC Builder**) và gợi ý cấu hình tối ưu theo ngân sách.
 
 ## Công nghệ sử dụng
 - **Web Server**: Nginx (HTTP/2 + HTTPS TLS 1.2/1.3, HTTP Caching ETag / Last-Modified / Cache-Control, FastCGI)
