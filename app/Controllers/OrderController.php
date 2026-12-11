@@ -116,13 +116,16 @@ class OrderController extends BaseController
 
         $orderIds = array_map(fn($o) => (int) $o['id'], $orders);
         $claimsByItem = $this->warrantyModel ? $this->warrantyModel->getClaimsByOrderIds($orderIds) : [];
+        $orderSuccessModal = $_SESSION['order_success_modal'] ?? null;
+        unset($_SESSION['order_success_modal']);
 
         $this->render('orders', [
-            'pageTitle'    => 'Tra cứu Đơn hàng & Bảo hành — ' . APP_NAME,
-            'orders'       => $orders,
-            'orderCode'    => $orderCode,
-            'lookupPhone'  => $lookupPhone,
-            'claimsByItem' => $claimsByItem,
+            'pageTitle'         => 'Tra cứu Đơn hàng & Bảo hành — ' . APP_NAME,
+            'orders'            => $orders,
+            'orderCode'         => $orderCode,
+            'lookupPhone'       => $lookupPhone,
+            'claimsByItem'      => $claimsByItem,
+            'orderSuccessModal' => $orderSuccessModal,
         ]);
     }
 }

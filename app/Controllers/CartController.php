@@ -180,10 +180,16 @@ class CartController extends BaseController
                 $_SESSION['recent_order_codes'] = $_SESSION['recent_order_codes'] ?? [];
                 $_SESSION['recent_order_codes'][] = strtoupper($orderCode);
 
-                if (($_POST['payment_method'] ?? 'cod') === 'vnpay') {
-                    set_flash('info', 'Đã tạo đơn hàng ' . $orderCode . '. Vui lòng hoàn tất thanh toán qua Cổng VNPay Sandbox.');
-                    $this->redirect('/?page=vnpay&order_code=' . urlencode($orderCode));
-                }
+                $payMethod = (string) ($_POST['payment_method'] ?? 'cod');
+                $_SESSION['order_success_modal'] = [
+                    'title'          => 'Đặt hàng thành công!',
+                    'subtitle'       => 'Cảm ơn bạn đã mua sắm tại PCStore.vn. Đơn hàng đã được ghi nhận và đang chờ cửa hàng xác nhận.',
+                    'order_code'     => $orderCode,
+                    'total_amount'   => $total,
+                    'payment_method' => $payMethod,
+                    'payment_status' => 'unpaid',
+                    'txn_ref'        => null,
+                ];
 
                 set_flash('success', 'Đặt hàng thành công! Mã đơn hàng của bạn là: ' . $orderCode);
                 $this->redirect('/?page=orders&order_code=' . urlencode($orderCode));

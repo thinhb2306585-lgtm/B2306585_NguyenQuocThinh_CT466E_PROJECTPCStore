@@ -102,7 +102,8 @@ abstract class BaseController
             $_SESSION['last_share_code'],
             $_SESSION['recently_viewed'],
             $_SESSION['intended_url'],
-            $_SESSION['google_oauth_state']
+            $_SESSION['google_oauth_state'],
+            $_SESSION['order_success_modal']
         );
         session_regenerate_id(true);
     }

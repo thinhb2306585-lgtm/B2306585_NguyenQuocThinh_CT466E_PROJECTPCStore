@@ -210,6 +210,84 @@
     <?php endif; ?>
 </div>
 
+<!-- Modal thông báo Đặt hàng / Thanh toán thành công -->
+<?php if (!empty($orderSuccessModal) && is_array($orderSuccessModal)): ?>
+    <?php
+    $osmCode   = (string) ($orderSuccessModal['order_code'] ?? '');
+    $osmTitle  = (string) ($orderSuccessModal['title'] ?? 'Đặt hàng thành công!');
+    $osmSub    = (string) ($orderSuccessModal['subtitle'] ?? 'Đơn hàng của bạn đã được ghi nhận thành công.');
+    $osmTotal  = (float) ($orderSuccessModal['total_amount'] ?? 0);
+    $osmMethod = (string) ($orderSuccessModal['payment_method'] ?? 'cod');
+    $osmStatus = (string) ($orderSuccessModal['payment_status'] ?? 'unpaid');
+    $osmTxn    = (string) ($orderSuccessModal['txn_ref'] ?? '');
+    ?>
+    <div id="orderSuccessModal" class="fixed inset-0 z-50 bg-black/55 backdrop-blur-[1px] flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="osmHeading">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+            <div class="px-6 pt-6 pb-4 text-center">
+                <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
+                    <span class="material-symbols-outlined text-[34px]">check_circle</span>
+                </div>
+                <h3 id="osmHeading" class="text-lg font-extrabold text-gray-900"><?= e($osmTitle) ?></h3>
+                <p class="text-xs text-gray-500 mt-1 leading-relaxed"><?= e($osmSub) ?></p>
+            </div>
+
+            <div class="px-6 pb-5 space-y-4">
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 text-xs space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-500">Mã đơn hàng</span>
+                        <strong class="font-mono text-gray-900 text-sm">#<?= e($osmCode) ?></strong>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-500">Phương thức</span>
+                        <strong class="text-gray-900"><?= e(payment_method_label($osmMethod)) ?></strong>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-500">Trạng thái thanh toán</span>
+                        <span class="px-2 py-0.5 rounded font-bold <?= $osmStatus === 'paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800' ?>">
+                            <?= e(payment_status_label($osmStatus)) ?>
+                        </span>
+                    </div>
+                    <?php if ($osmTxn !== ''): ?>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-gray-500">Mã giao dịch</span>
+                            <strong class="font-mono text-emerald-700"><?= e($osmTxn) ?></strong>
+                        </div>
+                    <?php endif; ?>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-200">
+                        <span class="text-gray-600 font-semibold">Tổng thanh toán</span>
+                        <strong class="text-base font-extrabold text-brand tabular-nums"><?= format_vnd($osmTotal) ?></strong>
+                    </div>
+                </div>
+
+                <?php if ($osmStatus !== 'paid'): ?>
+                    <p class="text-[11px] text-gray-500 text-center">
+                        Trạng thái thanh toán và tiến độ giao hàng sẽ được quản trị viên xác nhận & cập nhật trực tiếp trên đơn hàng.
+                    </p>
+                <?php endif; ?>
+
+                <div class="flex flex-col gap-2">
+                    <button type="button" onclick="closeOrderSuccessModal()"
+                            class="w-full py-2.5 px-4 bg-brand hover:bg-brand-dark text-white font-bold rounded-lg text-sm transition-colors">
+                        Xem chi tiết đơn hàng
+                    </button>
+                    <div class="grid <?= ($osmMethod === 'vnpay' && $osmStatus !== 'paid') ? 'grid-cols-2' : 'grid-cols-1' ?> gap-2">
+                        <a href="/?page=orders&action=invoice&order_code=<?= urlencode($osmCode) ?>"
+                           class="py-2 px-3 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold rounded-lg text-xs text-center transition-colors">
+                            In hóa đơn A4
+                        </a>
+                        <?php if ($osmMethod === 'vnpay' && $osmStatus !== 'paid'): ?>
+                            <a href="/?page=vnpay&order_code=<?= urlencode($osmCode) ?>"
+                               class="py-2 px-3 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#005BAA] font-bold rounded-lg text-xs text-center transition-colors">
+                                Mở VNPay Sandbox
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+
 <!-- Modal gửi yêu cầu bảo hành (RMA) theo Serial -->
 <div id="warrantyModal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4 no-print">
     <div class="bg-white w-full max-w-md rounded-lg shadow-xl overflow-hidden">
@@ -259,6 +337,21 @@ function closeWarrantyModal() {
     m.classList.add('hidden');
     m.classList.remove('flex');
 }
+function closeOrderSuccessModal() {
+    const m = document.getElementById('orderSuccessModal');
+    if (!m) return;
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+}
+document.getElementById('orderSuccessModal')?.addEventListener('click', function (e) {
+    if (e.target === this) closeOrderSuccessModal();
+});
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+        closeOrderSuccessModal();
+        closeWarrantyModal();
+    }
+});
 document.getElementById('warrantyModal')?.addEventListener('click', function (e) {
     if (e.target === this) closeWarrantyModal();
 });

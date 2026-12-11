@@ -71,6 +71,15 @@ class PaymentController extends BaseController
             try {
                 $txnRef = 'VNP' . date('YmdHis') . strtoupper(substr(bin2hex(random_bytes(2)), 0, 4));
                 $this->orderModel->markOrderPaidViaVnpay($order['order_code'], $uid, $txnRef);
+                $_SESSION['order_success_modal'] = [
+                    'title'          => 'Thanh toán thành công!',
+                    'subtitle'       => 'Giao dịch VNPay Sandbox đã được xác nhận. Đơn hàng tự động chuyển sang trạng thái Đã xác nhận.',
+                    'order_code'     => $order['order_code'],
+                    'total_amount'   => (float) $order['total_amount'],
+                    'payment_method' => 'vnpay',
+                    'payment_status' => 'paid',
+                    'txn_ref'        => $txnRef,
+                ];
                 set_flash('success', 'Thanh toán VNPay thành công! Mã giao dịch: ' . $txnRef . ' — Đơn hàng đã tự động chuyển sang Đã xác nhận.');
                 $this->redirect('/?page=orders&order_code=' . urlencode($order['order_code']));
             } catch (Exception $e) {
